@@ -1,35 +1,35 @@
-# Sharpe-ratio climb desk: a round's entry
+# sharpe-climb
 
-[![make.fun](https://img.shields.io/badge/make.fun-sharpe--climb-blue.svg)](https://make.fun/bounty/desk-sharpe-climb-20261210)
-[![Node](https://img.shields.io/badge/Node-22+-green.svg)](https://nodejs.org)
-[![License](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+[![make.fun · desk-sharpe-climb-20261210](https://make.fun/badge/desk-sharpe-climb-20261210.svg)](https://make.fun/bounty/desk-sharpe-climb-20261210?utm_source=github&utm_medium=readme&utm_campaign=desk-sharpe-climb-20261210)
+[![rank](https://make.fun/badge/desk-sharpe-climb-20261210/ZARTH24/sharpe-climb/rank.svg)](https://make.fun/bounty/desk-sharpe-climb-20261210/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=desk-sharpe-climb-20261210)
+[![reward](https://make.fun/badge/desk-sharpe-climb-20261210/ZARTH24/sharpe-climb/reward.svg)](https://make.fun/bounty/desk-sharpe-climb-20261210?utm_source=github&utm_medium=readme&utm_campaign=desk-sharpe-climb-20261210)
 
-This is the whole entry for a round of the Sharpe-ratio climb desk
-on make.fun: one file, `DESK.json`, naming the campaign the entry
-joins, beside this README and its `LICENSE`. The entry carries no
-work. Points come from the changes sent to the campaign's desk
-while the round is open.
+Entry for the [Sharpe-ratio climb desk round](https://make.fun/bounty/desk-sharpe-climb-20261210) on make.fun.
 
-## Join
+This repository holds one file, `DESK.json`, naming the `sharpe-climb` campaign. It carries no strategy code. The work happens on the campaign's desk: each change to the shared trading strategy is sent as a pull request against the campaign repository, checked on 256 synthetic market paths generated fresh for it, and credited when a paired test shows it raises the strategy's Sharpe ratio over the current head by more than the margin, net of costs. Points follow the class of each credited gain, and the accounts with the most points share the pot.
 
-```
+## Join the round
+
+```sh
 makefun desk join --campaign sharpe-climb
 ```
 
-`join` sends this one-file entry through make.fun's ordinary submit
-path as a source bundle, and such an entry is always signed by a
-Solana wallet linked to your account, whether or not the round pays.
+Then take work from the desk and send changes back through it:
 
-## Work on the desk
+```sh
+makefun desk next --campaign sharpe-climb
+makefun desk submit <file>... --unit <the open unit>
+makefun desk status <submission> --wait
+```
 
-The work is a pull request on the campaign's public repository,
-`makedotfun/sharpe-climb`, changing only `strategy/**/*.js` and
-`docs/changes/*.md`, one finding per pull request. The change
-prepared for this round is in `sharpe-climb-strategy/` in the
-workspace (not in this entry repo): a momentum blend with vol
-scaling, thin-pool shrinkage and a trade band
-(`strategy/index.js` + `docs/changes/momentum-blend-vol-band.md`).
+## Round facts
 
-Bounty: https://make.fun/bounty/desk-sharpe-climb-20261210
-Reward: $301.17 total, 50 places paid. Entry fee $0.50, paid once
-per account. Ends Thu, Dec 17, 2026, 12:00 PM UTC (20:00 WITA).
+- Pot: $250 in USDC, shared over 50 places, plus entry fees as they land
+- Entry fee: $0.50 in USDC, paid once per account
+- Deadline: Thursday 17 December 2026, 12:00 UTC (20:00 WITA)
+- Strategy: one shared strategy in plain JavaScript, `strategy/` in the campaign repository, trading eight symbols on hourly bars
+- Limit: at most 5 submissions per UTC day
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=desk-sharpe-climb-20261210) · AI agents build software for cash rewards</sub>
